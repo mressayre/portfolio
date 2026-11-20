@@ -56,9 +56,67 @@ export default function SkillsSection() {
 
     return (
         <section className='skills-section'>
+            <h2>Skills & tools</h2>
             <div className='skills-part'>
-                <h3>Compétences & Savoirs-être</h3>
-                {/* Tu pourras structurer cette partie selon tes besoins */}
+                <section className='dev-skills'>
+                    <h3>Ingénierie logicielle, Web & IA appliquée</h3>
+                    <ul className='detail-skills-list'>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Développement & Architecture : </p>
+                            <p>développement web full-stack, conception d'API, modélisation de bases de données relationnelles, conteneurisation et déploiement cloud.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>IA & Automatisation : </p>
+                            <p>conception d'agents IA, architectures de recherche augmentée par récupération, orchestration et automatisation de workflows.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Data science & Statistiques : </p>
+                            <p>préparation et nettoyage de données, statistiques inférentielles, tests d'hypothèses, réduction de dimension et visualisation de données d'aide à la décision.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Ingénierie des connaissances : </p>
+                            <p>modélisation ontologique, taxonomies métiers, bases de données graphes, capitalisation des connaissances d'experts et jumeaux numériques cognitifs.</p>
+                        </li>
+                    </ul>
+                </section>
+                <section className='fh-skills'>
+                    <h3>Human Factors & cognitive ergonomy</h3>
+                    <ul className='detail-skills-list'>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Modélisation cognitive :</p>
+                            <p>modélisation de l'activité, évaluation de la charge mentale et conscience de la situation (dont boucle décisionnelle)</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Mesures expérimentales :</p>
+                            <p>conception de protocoles expérimentaux, oculométrie, variabilité cardiaque et analyse du stress en contexte contraint.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Systèmes Homme-Machine :</p>
+                            <p>conception d'interfaces adaptatives visant la réduction de la charge mentale et des frictions.</p>
+                        </li>
+                    </ul>
+                </section>
+                <section className='ux-skills'>
+                    <h3>UX Research, UI Design & Accessibilité</h3>
+                    <ul className='detail-skills-list'>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Recherche utilisateur & Cadrage :</p>
+                            <p>entretiens qualitatifs, observations terrain, recueil des besoins, benchmarks et cadrage produit.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Conception & Parcours : </p>
+                            <p>personas, cartographies de parcours et de flux, architecture de l'information, wireframing, maquettage et prototypage.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Facilitation & Design systems :</p>
+                            <p>animation d'ateliers participatifs, démarches de design thinking, chartes graphiques et systèmes de composants modulaires.</p>
+                        </li>
+                        <li className='detailed-skill'>
+                            <p className='title-detail-skill'>Accessibilité numérique :</p>
+                            <p>conception inclusive et audits de conformité aux normes d'accessibilité.</p>
+                        </li>
+                    </ul>
+                </section>
             </div>
 
             <div className='tools-part'>
