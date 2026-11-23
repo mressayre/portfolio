@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import OriameProject from './pages/projets/OriameProject';
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/oriame" element={<OriameProject />} />
           <Route path="/contact" element={<Contact />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

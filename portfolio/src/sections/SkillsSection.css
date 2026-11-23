@@ -64,9 +64,9 @@ p {
     font-family: 'Inter', sans-serif;;
 }
 
-h3 {
+.skills-part h3 {
     background-color: aliceblue;
     border-radius: 20px;
     color:#35021b;
-    padding: 4px;
+    padding: 1rem;
 }

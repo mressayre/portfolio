@@ -1,0 +1,158 @@
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 24px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Force le titre à rester en haut sur toute la largeur */
+.project-list > h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem;
+}
+
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    height: 290px; /* Taille fixe : ne grandit pas au survol */
+    background: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end; /* Texte ancré en bas de la carte */
+    box-sizing: border-box;
+    transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.project-card:hover {
+    border-color: rgb(175, 5, 99);
+    transform: translateY(-4px);
+    cursor: pointer;
+}
+
+/* Image en plein fond de carte */
+.project-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.55); /* Assombrit un peu l'image au survol pour faire ressortir la description */
+}
+
+/* Voile sombre en dégradé pour garantir la lisibilité du texte sur l'image */
+.project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.55) 55%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Conteneur texte au-dessus de l'image et du dégradé */
+.project-card-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.project-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    transition: transform 0.35s ease;
+}
+
+/* On utilise opacity + max-height/transform au lieu de display: none */
+.texte-survol {
+    margin: 0;
+    color: #e5e7eb;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease;
+}
+
+.project-card:hover .texte-survol {
+    opacity: 1;
+    max-height: 140px;
+    transform: translateY(0);
+}
+
+
+/* --- RESPONSIVE MOBILE : Cartes projets --- */
+@media (max-width: 768px) {
+    .project-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px 20px;
+    }
+
+    .project-list > h2 {
+        font-size: 1.6rem;
+    }
+
+    .project-card {
+        height: auto;
+        min-height: 250px;
+    }
+
+    /* Voile un peu plus soutenu sur mobile pour garder un bon contraste avec la description affichée */
+    .project-card::after {
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.94) 0%,
+            rgba(0, 0, 0, 0.72) 65%,
+            rgba(0, 0, 0, 0.25) 100%
+        );
+    }
+
+    .project-card-content {
+        padding: 16px;
+        gap: 6px;
+    }
+
+    .project-card h3 {
+        font-size: 1rem;
+    }
+
+    /* Description toujours visible et lisible sur mobile */
+    .texte-survol {
+        opacity: 1;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+        font-size: 0.85rem;
+    }
+}

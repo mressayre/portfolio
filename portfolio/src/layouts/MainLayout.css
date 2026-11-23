@@ -52,3 +52,20 @@
 .main-content {
     width: 100%
 }
+
+.main-logo {
+    background: none;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.main-logo,
+.main-logo:hover,
+.main-logo:focus,
+.main-logo:active {
+    background: none !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transform: none !important;
+}

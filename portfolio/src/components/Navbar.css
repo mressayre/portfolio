@@ -6,31 +6,31 @@
     gap: 16px;
 }
 
-.inactive {
+.navbar .inactive {
     text-decoration: none;
     color: #ffffff;
     font-weight: bold;
     padding: 8px 16px;
     border-radius: 4px;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
-.active {
+.navbar .active {
     text-decoration: none;
     color: #414040;
     font-weight: bold;
     padding: 8px 16px;
     border-radius: 20px;
-    background-color: #ffffff; /* Couleur de fond pour l'élément actif */
+    background-color: #ffffff;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
-.inactive:hover {
+.navbar .inactive:hover {
     transform: scale(1.1);
     color: #414040;
 }
 
-.active:hover {
+.navbar .active:hover {
     transform: scale(1.1);
     color: #414040;
 }
