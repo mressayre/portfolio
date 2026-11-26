@@ -1,0 +1,359 @@
+/* ==========================================================================
+   SSC — Partie 1 : Intro / Synthèse expérimentale
+   Même ambiance que les sections Oriame : panneaux en verre sombre, accent rose
+   ========================================================================== */
+
+.ssc-intro-section {
+  --ssc-accent: rgba(255, 127, 223, 0.85);
+  --ssc-accent-border: rgba(255, 127, 223, 0.671);
+  --ssc-accent-bg: rgba(255, 127, 223, 0.18);
+  --ssc-accent-hover: rgba(255, 127, 223, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+}
+
+/* Même effet verre que .oriame-perspective-panel */
+.ssc-hero-card,
+.ssc-kpi-box {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  color: #d1d5db;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-hero-card {
+  padding: 32px 28px;
+}
+
+/* --- Badges méthodologiques (même style que .oriame-conclusion-tags) --- */
+
+.ssc-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ssc-badge {
+  padding: 0.4rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.ssc-badge--brand {
+  background: var(--ssc-accent-bg);
+  border-color: var(--ssc-accent-border);
+}
+
+.ssc-badge--sample {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ssc-badge--protocol {
+  background: rgba(110, 231, 183, 0.12);
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
+.ssc-badge--stats {
+  background: rgba(252, 211, 77, 0.12);
+  border-color: rgba(252, 211, 77, 0.45);
+}
+
+/* --- En-tête : titre + sous-titre --- */
+
+.ssc-hero-header {
+  margin-top: 1.5rem;
+}
+
+.ssc-hero-copy {
+  max-width: 48rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ssc-hero-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .ssc-hero-title {
+    font-size: 1.875rem;
+  }
+}
+
+.ssc-hero-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.ssc-hero-subtitle strong {
+  color: #ffffff;
+}
+
+.ssc-highlight-emerald {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.ssc-highlight-amber {
+  color: #fcd34d;
+  font-weight: 600;
+}
+
+/* Même style que les onglets des perspectives / pills de feedback */
+.ssc-mode-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ssc-mode-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ssc-mode-btn:hover {
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-mode-btn:focus-visible {
+  outline: 2px solid var(--ssc-accent-border);
+  outline-offset: 2px;
+}
+
+.ssc-mode-btn--active {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--ssc-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* --- Boîte KPI unique : navigation + métrique --- */
+
+.ssc-kpi-box {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ssc-kpi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ssc-kpi-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.ssc-kpi-nav-btn {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ssc-kpi-nav-btn:hover {
+  border-color: var(--ssc-accent-hover);
+  background: rgba(255, 127, 223, 0.18);
+}
+
+.ssc-kpi-nav-btn:focus-visible {
+  outline: 2px solid var(--ssc-accent-border);
+  outline-offset: 2px;
+}
+
+.ssc-kpi-nav-current {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ssc-kpi-counter {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssc-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.ssc-kpi-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Même style que .oriame-feedback-role */
+.ssc-kpi-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ssc-accent);
+  overflow-wrap: anywhere;
+}
+
+.ssc-kpi-stat {
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.ssc-kpi-value-row {
+  margin-top: 0.85rem;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.ssc-kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssc-kpi-unit {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  overflow-wrap: anywhere;
+}
+
+.ssc-kpi-subline {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  text-align: left;
+  color: #9ca3af;
+  overflow-wrap: anywhere;
+}
+
+.ssc-kpi-subline strong {
+  color: #ffffff;
+}
+
+/* Notes : même esprit que .oriame-feedback-quote */
+.ssc-kpi-notes {
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--ssc-accent-border);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 127, 223, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+
+.ssc-kpi-notes p {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.ssc-note-desc {
+  color: #d1d5db;
+}
+
+.ssc-note-desc strong {
+  color: #ffffff;
+}
+
+.ssc-note-reliability {
+  color: #9ca3af;
+}
+
+.ssc-note-reliability strong {
+  color: var(--ssc-accent);
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+  .ssc-hero-card,
+  .ssc-kpi-box {
+    padding: 24px 20px;
+  }
+
+  .ssc-kpi-value {
+    font-size: 2rem;
+  }
+}

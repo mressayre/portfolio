@@ -1,4 +1,4 @@
-import { ORIAME_RESEARCH_DATA } from '../../../data/oriameResearchData';
+import { ORIAME_RESEARCH_DATA } from '../../../data/oriameData/oriameResearchData';
 import KeyFindingsRow from './KeyFindingsRow';
 import PersonasExplorer from './PersonasExplorer';
 import './OriameResearchComponents.css'

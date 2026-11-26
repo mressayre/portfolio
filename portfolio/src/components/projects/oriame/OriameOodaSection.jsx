@@ -1,4 +1,4 @@
-import { ORIAME_OODA_DATA } from '../../../data/oriameOodaData.js';
+import { ORIAME_OODA_DATA } from '../../../data/oriameData/oriameOodaData.js';
 import OodaCockpitPreview from './OodaCockpitPreview';
 import './OriameOodaComponents.css'
 

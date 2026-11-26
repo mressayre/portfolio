@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Triominos — Plan des étapes (même frise que les autres pages)
+   ========================================================================== */
+
+#tri-plan {
+  --road-gap: 2rem;
+}
+
+.tri-road-track {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.25rem 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 1fr);
+  gap: var(--road-gap);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.tri-road-item {
+  position: relative;
+  display: flex;
+  scroll-snap-align: start;
+}
+
+/* Connecteur vers la carte suivante */
+.tri-road-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: var(--road-gap);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background-color 0.3s ease;
+}
+
+.tri-road-item.is-done::after,
+.tri-road-item.is-active::after {
+  background: rgba(255, 127, 223, 0.55);
+}
+
+.tri-road-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  color: #d1d5db;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tri-road-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--tri-accent-hover);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tri-road-item.is-active .tri-road-card {
+  transform: translateY(-3px);
+  border: 2px solid var(--tri-accent-border);
+  background: rgba(255, 127, 223, 0.12);
+  box-shadow: 0 12px 30px rgba(255, 127, 223, 0.15);
+}
+
+.tri-road-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tri-road-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tri-road-item.is-active .tri-road-number,
+.tri-road-item.is-done .tri-road-number {
+  background: var(--tri-accent-bg);
+  border-color: var(--tri-accent-border);
+}
+
+.tri-road-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  color: #9ca3af;
+  transition: color 0.2s ease;
+}
+
+.tri-road-card:hover .tri-road-icon,
+.tri-road-item.is-active .tri-road-icon {
+  color: var(--tri-accent);
+}
+
+.tri-road-phase {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tri-accent);
+}
+
+.tri-road-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+/* --- Panneau de détail --- */
+
+.tri-road-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tri-road-detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tri-road-link {
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid var(--tri-accent-border);
+  background: var(--tri-accent-bg);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tri-road-link:hover {
+  background: rgba(255, 127, 223, 0.3);
+}
+
+/* --- Responsive : frise verticale sur mobile --- */
+
+@media (max-width: 700px) {
+  #tri-plan {
+    --road-gap: 1.25rem;
+  }
+
+  .tri-road-track {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow-x: visible;
+  }
+
+  .tri-road-item:not(:last-child)::after {
+    top: 100%;
+    left: 2.2rem;
+    width: 2px;
+    height: var(--road-gap);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri-road-card,
+  .tri-road-item.is-active .tri-road-card {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Étude UX muséale — Recommandations : Pain point → Solution IA → Bénéfice UX
+   ========================================================================== */
+
+.mus-reco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.mus-reco-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 24px 20px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mus-reco-card:hover {
+  border-color: var(--mus-accent-hover);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.mus-reco-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.mus-reco-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+/* --- Stepper 3 étapes --- */
+
+.mus-reco-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.mus-reco-step {
+  position: relative;
+  min-width: 0;
+}
+
+.mus-reco-step-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.2rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #9ca3af;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mus-reco-step-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mus-reco-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Connecteur entre les étapes */
+.mus-reco-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.5rem + 0.9rem);
+  left: calc(50% + 1.1rem);
+  right: calc(-50% + 1.1rem);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mus-reco-step.is-done::after {
+  background: rgba(255, 127, 223, 0.55);
+}
+
+.mus-reco-step.is-active .mus-reco-step-button {
+  color: #ffffff;
+}
+
+.mus-reco-step.is-active .mus-reco-step-dot,
+.mus-reco-step.is-done .mus-reco-step-dot {
+  background: var(--mus-accent-bg);
+  border: 2px solid var(--mus-accent-border);
+}
+
+/* --- Contenu de l'étape --- */
+
+.mus-reco-content {
+  flex: 1;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0 14px 14px 0;
+  border-left: 3px solid var(--mus-accent-border);
+  background: rgba(255, 127, 223, 0.08);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+  animation: mus-reco-fade 0.25s ease;
+}
+
+.mus-reco-content--problem {
+  border-left-color: rgba(252, 211, 77, 0.75);
+  background: rgba(252, 211, 77, 0.06);
+}
+
+.mus-reco-content--impact {
+  border-left-color: rgba(110, 231, 183, 0.7);
+  background: rgba(110, 231, 183, 0.06);
+}
+
+.mus-reco-next {
+  align-self: flex-start;
+  padding: 0.5rem 0.9rem;
+  border-radius: 2rem;
+  border: 1px solid var(--mus-accent-border);
+  background: var(--mus-accent-bg);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mus-reco-next:hover {
+  background: rgba(255, 127, 223, 0.3);
+}
+
+@keyframes mus-reco-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .mus-reco-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mus-reco-content {
+    animation: none;
+  }
+}

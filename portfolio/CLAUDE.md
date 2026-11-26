@@ -46,3 +46,18 @@ When adding or editing a project, update both. To give a project its own detail 
 
 - Logos/icons are in `src/assets/` and are imported as modules (see `SkillsSection.jsx`).
 - `public/` files are served from the root. `DownloadFile.jsx` fetches the CV PDF by its literal public path (`/A4 - 1 (1)_A4 - 2_merged.pdf`), so renaming that file breaks the download.
+
+### Project page
+
+When creating a new section on a project page, always make sure to put it in the project file in /src/components , in a specific file for components of the section
+(example : components in the intro section of ssc projects are in /src/components/projects/ssc/intro)
+When needing data, keep it in /src/data/sscData and import it
+Create components as much as possible to keep the code understandable
+
+### Creating a new project page
+
+When creating a new project page, the following steps must be done : 
+- Create the page "<ProjectName>Project.jsx" for the component with the same name
+- To create the page component, use ProjectLayout, with information you will find on the project in src/data/projectData.js
+- Import it on the file /src/data/projectData.js , and add a slug and Component properties. Component must be valued as the project page, and you will find a slug yourself (must be the same context)
+- The section must appear as <SectionName /> only, and follow the rules in the section project page bellow for creating new sections

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   SSC — Résultats, observations & conclusions
+   Même ambiance que les autres sections SSC : verre sombre, accent rose
+   ========================================================================== */
+
+.ssc-res-section {
+  --ssc-accent: rgba(255, 127, 223, 0.85);
+  --ssc-accent-border: rgba(255, 127, 223, 0.671);
+  --ssc-accent-bg: rgba(255, 127, 223, 0.18);
+  --ssc-accent-hover: rgba(255, 127, 223, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 3.5rem;
+  margin-bottom: 2rem;
+  min-width: 0;
+  color: #d1d5db;
+  text-align: left;
+  scroll-margin-top: 1.5rem;
+}
+
+.ssc-res-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ssc-res-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.ssc-res-intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+}
+
+/* Panneaux verre */
+.ssc-res-box,
+.ssc-res-card {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ssc-res-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 28px 24px;
+}
+
+/* --- Filtres --- */
+
+.ssc-res-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ssc-res-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ssc-res-pill {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ssc-res-pill:hover {
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-res-pill[aria-pressed="true"] {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--ssc-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Toggle segmenté vue synthétique / statistique */
+.ssc-res-toggle {
+  display: inline-flex;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 15, 25, 0.6);
+}
+
+.ssc-res-toggle-btn {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 2rem;
+  background: transparent;
+  color: #9ca3af;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ssc-res-toggle-btn:hover {
+  color: #ffffff;
+}
+
+.ssc-res-toggle-btn[aria-pressed="true"] {
+  background: rgba(255, 127, 223, 0.35);
+  color: #ffffff;
+}
+
+.ssc-res-pill:focus-visible,
+.ssc-res-toggle-btn:focus-visible,
+.ssc-res-row-toggle:focus-visible {
+  outline: 2px solid var(--ssc-accent-border);
+  outline-offset: 2px;
+}
+
+/* --- Tableau --- */
+
+.ssc-res-table-wrap {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.ssc-res-table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.ssc-res-table.is-stats {
+  min-width: 56rem;
+}
+
+.ssc-res-caption {
+  caption-side: top;
+  padding-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ssc-accent);
+}
+
+.ssc-res-table th,
+.ssc-res-table td {
+  padding: 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  line-height: 1.5;
+}
+
+.ssc-res-table thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.ssc-res-table td {
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.ssc-res-row {
+  transition: background-color 0.2s ease;
+}
+
+.ssc-res-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ssc-res-row.is-expanded {
+  background: rgba(255, 127, 223, 0.06);
+}
+
+.ssc-res-row.is-expanded th,
+.ssc-res-row.is-expanded td {
+  border-bottom: none;
+}
+
+.ssc-res-row-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ssc-res-chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ssc-accent);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ssc-res-row-toggle[aria-expanded="true"] .ssc-res-chevron {
+  transform: rotate(90deg);
+  background: var(--ssc-accent-bg);
+}
+
+.ssc-res-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ssc-res-metric strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ssc-res-metric span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+/* Tiroir d'accordéon */
+.ssc-res-drawer td {
+  padding-top: 0;
+  background: rgba(255, 127, 223, 0.06);
+}
+
+.ssc-res-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-left: 2.1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--ssc-accent-border);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 127, 223, 0.08);
+}
+
+.ssc-res-drawer-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ssc-accent);
+}
+
+.ssc-res-drawer-content p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+}
+
+/* Badges de statut */
+.ssc-res-status {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ssc-res-status.is-significant {
+  background: rgba(110, 231, 183, 0.12);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+}
+
+.ssc-res-status.is-trend {
+  background: rgba(252, 211, 77, 0.12);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  color: #fcd34d;
+}
+
+.ssc-res-status.is-neutral {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #d1d5db;
+}
+
+.ssc-res-empty {
+  margin: 0;
+  color: #9ca3af;
+}
+
+/* --- Synthèse éditoriale --- */
+
+.ssc-res-conclusions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ssc-res-subheading {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.ssc-res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ssc-res-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 28px 24px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ssc-res-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-res-card-index {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ssc-accent);
+}
+
+.ssc-res-card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.ssc-res-card-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+  .ssc-res-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ssc-res-box,
+  .ssc-res-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssc-res-chevron {
+    transition: none;
+  }
+}

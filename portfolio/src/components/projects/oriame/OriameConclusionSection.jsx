@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ORIAME_CONCLUSION_DATA } from '../../../data/oriameConclusionData';
+import { ORIAME_CONCLUSION_DATA } from '../../../data/oriameData/oriameConclusionData';
 import './OriameConclusionComponents.css'
 
 function findAudienceById(audiences, audienceId) {

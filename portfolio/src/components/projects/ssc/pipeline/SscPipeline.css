@@ -1,0 +1,537 @@
+/* ==========================================================================
+   SSC — Prétraitement, rejet des données & contrôle visuel
+   Même ambiance que la section Intro SSC : panneaux en verre sombre, accent rose
+   ========================================================================== */
+
+.ssc-pipe-section {
+  --ssc-accent: rgba(255, 127, 223, 0.85);
+  --ssc-accent-border: rgba(255, 127, 223, 0.671);
+  --ssc-accent-bg: rgba(255, 127, 223, 0.18);
+  --ssc-accent-hover: rgba(255, 127, 223, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  margin-bottom: 2rem;
+  min-width: 0;
+  color: #d1d5db;
+  text-align: left;
+}
+
+/* --- Textes communs --- */
+
+.ssc-pipe-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ssc-pipe-title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.ssc-pipe-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ssc-accent);
+}
+
+.ssc-pipe-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.ssc-pipe-text strong,
+.ssc-pipe-note strong {
+  color: #ffffff;
+}
+
+.ssc-pipe-code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.ssc-pipe-tag {
+  padding: 0.2rem 0.65rem;
+  border-radius: 2rem;
+  background: var(--ssc-accent-bg);
+  border: 1px solid var(--ssc-accent-border);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* --- Panneaux en verre (même effet que .ssc-hero-card) --- */
+
+.ssc-pipe-panel,
+.ssc-pipe-stage {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: #d1d5db;
+  text-align: left;
+}
+
+.ssc-pipe-panel {
+  padding: 28px 24px;
+}
+
+/* --- Pills (filtres, onglets, navigation) --- */
+
+.ssc-pipe-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ssc-pipe-pill {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ssc-pipe-pill:hover:not(:disabled) {
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-pipe-pill:focus-visible,
+.ssc-pipe-stage-toggle:focus-visible,
+.ssc-pipe-thumb:focus-visible,
+.ssc-pipe-select:focus-visible,
+.ssc-pipe-textarea:focus-visible,
+.ssc-pipe-range:focus-visible {
+  outline: 2px solid var(--ssc-accent-border);
+  outline-offset: 2px;
+}
+
+.ssc-pipe-pill[aria-pressed="true"],
+.ssc-pipe-pill[aria-selected="true"] {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--ssc-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ssc-pipe-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Étapes du pipeline --- */
+
+.ssc-pipe-stage-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.ssc-pipe-stage {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ssc-pipe-stage:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-pipe-stage.is-selected {
+  border-color: var(--ssc-accent-border);
+}
+
+.ssc-pipe-stage-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.ssc-pipe-stage-step {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ssc-accent);
+}
+
+.ssc-pipe-stage-title {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: #ffffff;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ssc-pipe-files {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ssc-pipe-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ssc-pipe-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.ssc-pipe-file-kind {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.ssc-pipe-file-note {
+  flex-basis: 100%;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* Note en citation : même esprit que .ssc-kpi-notes / .oriame-feedback-quote */
+.ssc-pipe-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--ssc-accent-border);
+  border-radius: 0 16px 16px 0;
+  background: rgba(255, 127, 223, 0.08);
+  min-width: 0;
+}
+
+.ssc-pipe-note p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* --- Contrôles du taux de rejet --- */
+
+.ssc-pipe-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ssc-pipe-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.ssc-pipe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.ssc-pipe-label {
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+.ssc-pipe-label strong {
+  color: var(--ssc-accent);
+}
+
+.ssc-pipe-range {
+  width: 100%;
+  accent-color: rgba(255, 127, 223, 1);
+  cursor: pointer;
+}
+
+.ssc-pipe-select,
+.ssc-pipe-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 15, 25, 0.6);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.ssc-pipe-select:hover,
+.ssc-pipe-textarea:hover {
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-pipe-select option {
+  background: #14141f;
+  color: #ffffff;
+}
+
+.ssc-pipe-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ssc-pipe-textarea::placeholder {
+  color: #6b7280;
+}
+
+/* --- Tableau des taux de rejet --- */
+
+/* Le tableau défile horizontalement au lieu de déborder sur mobile */
+.ssc-pipe-table-wrap {
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.ssc-pipe-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.ssc-pipe-caption {
+  caption-side: top;
+  padding-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ssc-accent);
+}
+
+.ssc-pipe-table th,
+.ssc-pipe-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ssc-pipe-table th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+}
+
+.ssc-pipe-table td {
+  color: #d1d5db;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssc-pipe-table td:first-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ssc-pipe-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.ssc-pipe-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ssc-pipe-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ssc-pipe-table tr[data-flagged="true"] {
+  background: rgba(255, 127, 223, 0.08);
+}
+
+.ssc-pipe-status {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ssc-pipe-status.is-ok {
+  background: rgba(110, 231, 183, 0.12);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+}
+
+.ssc-pipe-status.is-flagged {
+  background: var(--ssc-accent-bg);
+  border: 1px solid var(--ssc-accent-border);
+  color: #ffffff;
+}
+
+/* --- Graphiques qualité : vignettes + inspecteur --- */
+
+.ssc-pipe-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+
+.ssc-pipe-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d1d5db;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ssc-pipe-thumb:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--ssc-accent-hover);
+}
+
+.ssc-pipe-thumb[aria-pressed="true"] {
+  background: rgba(255, 127, 223, 0.12);
+  border: 2px solid var(--ssc-accent-border);
+}
+
+.ssc-pipe-thumb-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ssc-pipe-thumb-label {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ssc-pipe-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ssc-pipe-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ssc-pipe-figure-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ssc-pipe-figcaption {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.ssc-pipe-figcaption strong {
+  color: #ffffff;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+  .ssc-pipe-stage-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ssc-pipe-panel,
+  .ssc-pipe-stage {
+    padding: 24px 20px;
+  }
+
+  .ssc-pipe-table-wrap {
+    padding: 16px;
+  }
+
+  .ssc-pipe-title {
+    font-size: 1.5rem;
+  }
+}

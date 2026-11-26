@@ -1,4 +1,4 @@
-import { ORIAME_ARCHITECTURE_DATA } from '../../../data/oriameArchitectureData';
+import { ORIAME_ARCHITECTURE_DATA } from '../../../data/oriameData/oriameArchitectureData';
 import ArchitectureDiagram from './ArchitectureDiagram';
 import ArchitectureMindmap from './ArchitectureMindmap';
 import './OriameArchitectureComponents.css';

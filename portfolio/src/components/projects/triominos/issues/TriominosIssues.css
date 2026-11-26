@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Triominos — Enjeux : signes cliniques × modalités + anatomie du jeu
+   ========================================================================== */
+
+.tri-axis-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tri-axis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tri-axis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  animation: tri-fade-in 0.3s ease;
+}
+
+.tri-axis-column,
+.tri-axis-impact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.tri-axis-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tri-axis-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(15, 15, 25, 0.45);
+  border-left: 3px solid rgba(255, 255, 255, 0.25);
+}
+
+.tri-axis-column--sign .tri-axis-item {
+  border-left-color: rgba(252, 211, 77, 0.65);
+}
+
+.tri-axis-column--modality .tri-axis-item {
+  border-left-color: var(--tri-accent-border);
+}
+
+.tri-axis-item strong {
+  color: #ffffff;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.tri-axis-item span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* --- Anatomie --- */
+
+.tri-anatomy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tri-anatomy-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tri-anatomy-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.tri-anatomy-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 15, 25, 0.45);
+  min-width: 0;
+}
+
+.tri-anatomy-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.tri-anatomy-label {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.tri-anatomy-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.tri-anatomy-figure-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tri-anatomy-figure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.tri-anatomy-bonus {
+  padding: 0.15rem 0.55rem;
+  border-radius: 2rem;
+  background: var(--tri-accent-bg);
+  border: 1px solid var(--tri-accent-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tri-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .tri-axis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tri-anatomy-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri-axis-grid {
+    animation: none;
+  }
+}

@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Étude UX muséale — Résultats : tableau de bord à 3 onglets
+   ========================================================================== */
+
+.mus-res-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.mus-res-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.mus-res-tabs .mus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mus-res-tab-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mus-res-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  animation: mus-fade-in 0.3s ease;
+}
+
+.mus-res-panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mus-res-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #9ca3af;
+}
+
+/* --- Légende --- */
+
+.mus-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.mus-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #d1d5db;
+}
+
+.mus-legend-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+}
+
+.mus-legend-swatch--experience {
+  background: var(--mus-data-experience);
+}
+
+.mus-legend-swatch--friction {
+  background: var(--mus-data-friction);
+}
+
+/* --- Barres horizontales --- */
+
+.mus-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mus-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.mus-bar-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mus-bar-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.mus-bar-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.mus-bar-track {
+  position: relative;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mus-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  animation: mus-bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mus-bar-fill--experience {
+  background: var(--mus-data-experience);
+}
+
+.mus-bar-fill--friction {
+  background: var(--mus-data-friction);
+}
+
+.mus-bar-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mus-bar-unit {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+@keyframes mus-bar-grow {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes mus-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* --- Cartes d'alerte --- */
+
+.mus-alert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mus-alert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  border-left: 3px solid rgba(252, 211, 77, 0.75);
+  background: rgba(252, 211, 77, 0.06);
+}
+
+.mus-alert-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.mus-alert-title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #fcd34d;
+}
+
+.mus-alert-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* --- Heatmap --- */
+
+.mus-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.mus-heatmap-wrap {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.mus-heatmap-table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+.mus-heatmap-table thead th {
+  padding: 0.4rem 0.3rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #9ca3af;
+}
+
+.mus-heatmap-table thead th:first-child {
+  text-align: left;
+}
+
+.mus-heatmap-table tbody th {
+  padding: 0 0.6rem 0 0;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: #d1d5db;
+  font-variant-numeric: tabular-nums;
+}
+
+.mus-heatmap-table tr.is-hotspot th {
+  color: #ffffff;
+}
+
+.mus-hotspot-badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 2rem;
+  border: 1px solid var(--mus-accent-border);
+  background: var(--mus-accent-bg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mus-heatmap-cell-wrap {
+  padding: 0;
+}
+
+.mus-heatmap-cell {
+  width: 100%;
+  min-height: 2rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mus-heatmap-cell.is-empty {
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.mus-heatmap-cell:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mus-heatmap-cell[aria-pressed="true"] {
+  border-color: #ffffff;
+  transform: scale(1.06);
+}
+
+.mus-heatmap-total {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.mus-heatmap-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mus-heatmap-detail {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #d1d5db;
+}
+
+.mus-heatmap-detail strong {
+  color: #ffffff;
+}
+
+.mus-heatmap-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.mus-heatmap-gradient {
+  width: 7rem;
+  height: 0.6rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(217, 75, 184, 0.95));
+}
+
+.mus-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Profils ACM --- */
+
+.mus-acm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.mus-acm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.3rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 15, 25, 0.45);
+  transition: border-color 0.2s ease;
+}
+
+.mus-acm-card:hover {
+  border-color: var(--mus-accent-hover);
+}
+
+.mus-acm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.mus-acm-title {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+
+.mus-acm-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.mus-acm-figure-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--mus-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.mus-acm-figure-label {
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+.mus-acm-text {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.mus-acm-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 1000px) {
+  .mus-alert-grid,
+  .mus-acm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .mus-bar-row {
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+  }
+
+  .mus-bar-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mus-bar-fill,
+  .mus-res-panel-content {
+    animation: none;
+  }
+
+  .mus-heatmap-cell[aria-pressed="true"] {
+    transform: none;
+  }
+}

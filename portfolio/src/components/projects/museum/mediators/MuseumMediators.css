@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Étude UX muséale — Voix du terrain : défis vs lignes rouges
+   ========================================================================== */
+
+.mus-mediator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.mus-mediator-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.mus-mediator-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.mus-mediator-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.mus-mediator-column--challenge .mus-mediator-icon {
+  background: rgba(252, 211, 77, 0.15);
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  color: #fcd34d;
+}
+
+.mus-mediator-column--redline .mus-mediator-icon {
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+}
+
+.mus-mediator-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mus-mediator-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 15, 25, 0.45);
+  border-left: 3px solid rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s ease;
+}
+
+.mus-mediator-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mus-mediator-column--challenge .mus-mediator-item {
+  border-left-color: rgba(252, 211, 77, 0.65);
+}
+
+.mus-mediator-column--redline .mus-mediator-item {
+  border-left-color: rgba(248, 113, 113, 0.65);
+}
+
+.mus-mediator-item-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.mus-mediator-item-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.mus-mediator-quote {
+  margin: 0;
+  font-style: italic;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .mus-mediator-grid {
+    grid-template-columns: 1fr;
+  }
+}

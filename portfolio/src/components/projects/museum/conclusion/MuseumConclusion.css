@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Étude UX muséale — Conclusion générale
+   ========================================================================== */
+
+.mus-conclusion-section {
+  margin-bottom: 2rem;
+}
+
+.mus-conclusion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 32px 28px;
+  border-color: var(--mus-accent-border);
+  background: linear-gradient(135deg, rgba(255, 127, 223, 0.1), rgba(255, 255, 255, 0.03));
+}
+
+.mus-conclusion-message {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.mus-conclusion-roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.mus-conclusion-role {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 15, 25, 0.45);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.mus-conclusion-role-index {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mus-accent);
+}
+
+/* --- Bibliographie repliable --- */
+
+.mus-references {
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mus-references-summary {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.mus-references-summary:hover {
+  color: var(--mus-accent);
+}
+
+.mus-references-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+  color: #9ca3af;
+}
+
+.mus-references-list a {
+  color: var(--mus-accent);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .mus-conclusion-roles {
+    grid-template-columns: 1fr;
+  }
+
+  .mus-conclusion-card {
+    padding: 24px 20px;
+  }
+}

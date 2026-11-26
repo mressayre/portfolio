@@ -1,4 +1,4 @@
-import { ORIAME_INTRO_CONTENT } from '../../../data/oriameIntroData';
+import { ORIAME_INTRO_CONTENT } from '../../../data/oriameData/oriameIntroData';
 import PerspectiveSwitch from './PerspectiveSwitch';
 import ProjectTimeline from './ProjectTimeline';
 import './OriameIntroComponents.css'

@@ -1,6 +1,8 @@
-import { Component } from 'react';
+
 import OriameProject from '../pages/projets/OriameProject.jsx'
 import SscProject from '../pages/projets/SscProject.jsx'
+import MuseumProject from '../pages/projets/MuseumProject.jsx'
+import TriominosProject from '../pages/projets/TriominosProject.jsx'
 
 
 export const project_data_list = [
@@ -15,6 +17,8 @@ export const project_data_list = [
   },
   {
     id: 2,
+    Component: MuseumProject,
+    slug: 'ux-musee-ia',
     title: "IA & Culture : Analyse de l'Expérience Muséale",
     category: "Étude d'opportunités & Recherche UX",
     description: "Observation in-situ et questionnaires pour évaluer l'intégration de l'IA. Identification des points de friction (zapping, désorientation) et définition des limites strictes (zéro hallucination, maintien de l'humain).",
@@ -31,6 +35,8 @@ export const project_data_list = [
   },
   {
     id: 4,
+    Component: TriominosProject,
+    slug: 'triominos-inclusif',
     title: "Jeux pour tous : Re-conception Inclusive du Triominos",
     category: "Accessibilité & Facteurs Humains",
     description: "Combat contre l'isolement social des aînés. Tests in-situ avec simulateurs de vieillissement (vision, motricité, cognitif) et refonte ergonomique des pièces, contrastes et règles du jeu.",

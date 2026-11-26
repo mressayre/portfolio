@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Étude UX muséale — styles communs à toutes les sections
+   Même ambiance que les pages Oriame et SSC : verre sombre, accent rose
+   ========================================================================== */
+
+.mus-section {
+  --mus-accent: rgba(255, 127, 223, 0.85);
+  --mus-accent-border: rgba(255, 127, 223, 0.671);
+  --mus-accent-bg: rgba(255, 127, 223, 0.18);
+  --mus-accent-hover: rgba(255, 127, 223, 0.4);
+  /* Couleurs de données (validées sur fond sombre) */
+  --mus-data-experience: #d94bb8;
+  --mus-data-friction: #b87c0c;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  min-width: 0;
+  color: #d1d5db;
+  text-align: left;
+  scroll-margin-top: 1.5rem;
+}
+
+.mus-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mus-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.mus-subheading {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.mus-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.mus-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mus-accent);
+}
+
+/* Panneau verre */
+.mus-panel {
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Bloc citation / insight à bordure rose */
+.mus-quote {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--mus-accent-border);
+  border-radius: 0 16px 16px 0;
+  background: rgba(255, 127, 223, 0.08);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.mus-quote strong {
+  color: #ffffff;
+}
+
+/* Pastilles / onglets */
+.mus-pill {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mus-pill:hover {
+  border-color: var(--mus-accent-hover);
+}
+
+.mus-pill[aria-pressed="true"],
+.mus-pill[aria-selected="true"] {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--mus-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.mus-chip {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d1d5db;
+  overflow-wrap: anywhere;
+}
+
+.mus-section button:focus-visible,
+.mus-section a:focus-visible {
+  outline: 2px solid var(--mus-accent-border);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .mus-panel {
+    padding: 24px 20px;
+  }
+}
