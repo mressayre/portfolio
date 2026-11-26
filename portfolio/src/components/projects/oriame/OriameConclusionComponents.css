@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Partie 5 : Recul Critique, Bilan & Retours d'Équipe
+   Même ambiance que l'intro : panneaux en verre sombre, accent rose
+   ========================================================================== */
+
+.oriame-conclusion-section {
+  --oriame-accent: rgba(255, 127, 223, 0.85);
+  --oriame-accent-border: rgba(255, 127, 223, 0.671);
+  --oriame-accent-bg: rgba(255, 127, 223, 0.18);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 3.5rem;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+}
+
+.oriame-conclusion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Même effet verre que .oriame-perspective-panel */
+.oriame-conclusion-card,
+.oriame-feedback-box {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
+
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  color: #d1d5db;
+  text-align: left;
+}
+
+.oriame-conclusion-card {
+  gap: 1rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.oriame-conclusion-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 127, 223, 0.4);
+}
+
+.oriame-conclusion-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.oriame-conclusion-card p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.oriame-conclusion-tags {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.oriame-conclusion-tags li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 2rem;
+  background: var(--oriame-accent-bg);
+  border: 1px solid var(--oriame-accent-border);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --- Bloc retours d'équipe (échanges oraux) --- */
+
+.oriame-feedback-box {
+  gap: 1.5rem;
+}
+
+.oriame-feedback-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.oriame-feedback-header h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.oriame-feedback-disclaimer {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oriame-accent);
+  text-align: left;
+}
+
+.oriame-feedback-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Même style que les onglets des perspectives */
+.oriame-feedback-pill {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.oriame-feedback-pill:hover {
+  border-color: rgba(255, 127, 223, 0.4);
+}
+
+.oriame-feedback-pill:focus-visible {
+  outline: 2px solid var(--oriame-accent-border);
+  outline-offset: 2px;
+}
+
+.oriame-feedback-pill.is-selected {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--oriame-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.oriame-feedback-quote {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--oriame-accent-border);
+  border-radius: 0 16px 16px 0;
+  background: rgba(255, 127, 223, 0.08);
+}
+
+.oriame-feedback-role {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oriame-accent);
+  margin-bottom: 0.5rem;
+}
+
+.oriame-feedback-quote p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+  .oriame-conclusion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oriame-conclusion-card,
+  .oriame-feedback-box {
+    padding: 24px 20px;
+  }
+}

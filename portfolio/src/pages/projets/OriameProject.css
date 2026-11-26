@@ -1,0 +1,40 @@
+.intro-list {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; /* Toutes les colonnes prennent la hauteur de la plus haute */
+    gap: 2rem; /* Espace entre les colonnes (remplace les marges latérales) */
+}
+
+.intro-item {
+    /* Base à 0 + même facteur de croissance = 3 colonnes de largeur égale,
+       peu importe la quantité de texte dans chacune */
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0.75rem 0;
+    padding: 1rem;
+    background-color: aliceblue;
+    color: black;
+    border-radius:1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: justify;
+}
+
+.intro-item p, li {
+    font-size: 1rem;
+}
+
+.intro-item h5 {
+    font-size : 1.25rem;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+    .intro-list {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+

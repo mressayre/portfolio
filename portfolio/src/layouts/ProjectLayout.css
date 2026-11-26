@@ -1,48 +1,81 @@
 .project-page-layout {
+    /* Hauteur du header sticky (MainLayout) : à ajuster si le header change de taille */
+    --header-height: 80px;
+    --sidebar-width: 300px;
+    --page-padding-x: 40px;
+    --page-padding-y: 32px;
+    --layout-gap: 32px;
+
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 32px;
-    padding: 32px 40px;
+    gap: var(--layout-gap);
+    padding: var(--page-padding-y) var(--page-padding-x);
     width: 100%;
-    min-height: calc(100vh - 80px);
-    background-color: #000000;
+    min-height: calc(100vh - var(--header-height));
+    /* Même fond sombre que le reste du site, avec un léger halo magenta (couleur d'accent) */
+    background:
+        radial-gradient(ellipse at top left, rgba(175, 5, 99, 0.18) 0%, rgba(175, 5, 99, 0) 55%),
+        #0b0b0e;
+    background-attachment: fixed;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
     box-sizing: border-box;
 }
 
 .project-sidebar {
-    flex: 0 100% 280px;
-    background: rgba(17, 17, 20, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px;
-    padding: 24px;
+    /* Fixée à l'écran, sur toute la hauteur disponible sous le header */
+    position: fixed;
+    top: calc(var(--header-height) + var(--page-padding-y));
+    bottom: var(--page-padding-y);
+    left: var(--page-padding-x);
+    width: var(--sidebar-width);
+    overflow-y: auto; /* Si le contenu dépasse sur un petit écran */
+
+    /* Effet verre : fond quasi transparent + flou de ce qui passe derrière */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    border-radius: 20px 20px 20px 20px;
+
+    padding: 32px 28px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    justify-content: flex-start; /* Le titre reste collé en haut */
+    gap: 0; /* L'espacement vient des bandes de .project-meta */ /* Espace minimum quand la sidebar est petite */
     text-align: left;
-    position: sticky;
-    top: 96px; /* Reste visible sous le header sticky quand on scrolle */
     box-sizing: border-box;
 }
 
 .project-sidebar h2 {
-    margin: 0 0 8px 0;
-    font-size: 1.4rem;
+    margin: 0;
+    padding-bottom: 20px; /* Espace avant la première ligne */
+    font-size: 1.75rem;
+    line-height: 1.25;
     color: #ffffff;
 }
 
 .project-meta {
+    /* Chaque info occupe une bande de même hauteur sous le titre,
+       avec une ligne au-dessus et le texte centré verticalement */
+    flex: 1;
+    display: flex;
+    align-items: center;
     margin: 0;
-    font-size: 0.9rem;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 1.05rem;
     color: #d1d5db;
-    line-height: 1.4;
+    line-height: 1.6;
 }
 
 .project-main-content {
     flex: 1;
     min-width: 0;
+    /* La sidebar étant fixée, elle ne prend plus de place : on décale le contenu */
+    margin-left: calc(var(--sidebar-width) + var(--layout-gap));
     text-align: left;
     box-sizing: border-box;
 }
@@ -64,6 +97,10 @@
     .project-sidebar {
         position: static;
         width: 100%;
-        flex: none;
+        overflow-y: visible;
+    }
+
+    .project-main-content {
+        margin-left: 0;
     }
 }

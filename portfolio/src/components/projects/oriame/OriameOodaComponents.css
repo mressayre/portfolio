@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Partie 3 : Boucle OODA & Mini-Cockpit Interactif
+   ========================================================================== */
+
+.oriame-ooda-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 3.5rem;
+}
+
+#oriame-section-header h2 p{
+    color: #ffffff;
+}
+/* --- Fenêtre rectangulaire de la mini-application --- */
+
+.ooda-window {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f8fafc;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  color:#0f172a;
+}
+
+.ooda-window-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.ooda-window-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ooda-window-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.ooda-window-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  display: block;
+}
+
+/* --- Stepper OODA dans la barre supérieure --- */
+
+.ooda-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ooda-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ooda-step-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ooda-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Couleurs sémantiques de la charte ORIAME */
+.ooda-step-btn.is-observe.is-active {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.ooda-step-btn.is-orient.is-active {
+  background: #db2777;
+  border-color: #ec4899;
+  color: #fff;
+}
+
+.ooda-step-btn.is-decide.is-active {
+  background: #9333ea;
+  border-color: #a855f7;
+  color: #fff;
+}
+
+.ooda-step-btn.is-act.is-active {
+  background: #ea580c;
+  border-color: #f97316;
+  color: #fff;
+}
+
+/* --- Corps du cockpit : Mémoire de travail + Scène principale --- */
+
+.ooda-window-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 360px;
+}
+
+.ooda-working-memory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.ooda-memory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.ooda-memory-header span {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.ooda-memory-hint,
+.ooda-memory-empty {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.ooda-memory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ooda-memory-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.ooda-memory-list button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.65;
+}
+
+.ooda-zoom-badge {
+  margin-top: auto;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(219, 39, 119, 0.1);
+  color: #be185d;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* --- Scène centrale adaptative --- */
+
+.ooda-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.ooda-stage-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ooda-stage-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+}
+
+.ooda-stage-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.ooda-stage-ux-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.82;
+}
+
+/* --- Vue 1 : Observation --- */
+
+.ooda-refinement-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border-radius: 10px;
+  background: rgba(219, 39, 119, 0.1);
+  color: #9d174d;
+  font-size: 0.85rem;
+}
+
+.ooda-refinement-banner button {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ooda-signal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ooda-signal-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ooda-signal-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.65;
+  margin-bottom: 0.2rem;
+}
+
+.ooda-signal-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.ooda-signal-detail {
+  margin: 0.45rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(15, 23, 42, 0.15);
+  font-size: 0.83rem;
+  color: #9d174d;
+}
+
+.ooda-pin-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 70, 229, 0.35);
+  background: #ffffff;
+  color: #4f46e5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ooda-pin-btn.is-pinned {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+/* --- Vue 2 : Orientation --- */
+
+.ooda-orient-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ooda-weather-pill {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(219, 39, 119, 0.12);
+  color: #be185d;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ooda-orient-card p {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 0.94rem;
+}
+
+.ooda-cognitive-box {
+  padding: 0.85rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ooda-orient-actions {
+  margin-top: 0.9rem;
+}
+
+.ooda-refinement-trigger {
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #db2777;
+  background: #ffffff;
+  color: #be185d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Vue 3 : Décision --- */
+
+.ooda-view-decide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ooda-scenario-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid rgba(15, 23, 42, 0.08);
+}
+
+.ooda-scenario-card.is-selected {
+  border-color: #9333ea;
+}
+
+.ooda-scenario-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7e22ce;
+}
+
+.ooda-scenario-card h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ooda-scenario-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.ooda-scenario-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.ooda-scenario-footer button {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #9333ea;
+  background: #9333ea;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Vue 4 : Action --- */
+
+.ooda-view-act {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ooda-checklist-box,
+.ooda-launchpad-box {
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ooda-checklist-box h4,
+.ooda-launchpad-box h4 {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+}
+
+.ooda-checklist-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ooda-checklist-box label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ooda-checklist-box span.is-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.ooda-launchpad-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ooda-tool-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(234, 88, 12, 0.1);
+  color: #c2410c;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* --- Pied de navigation du cockpit --- */
+
+.ooda-stage-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ooda-stage-footer button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ooda-stage-footer button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 860px) {
+  .ooda-window-body,
+  .ooda-view-decide {
+    grid-template-columns: 1fr;
+  }
+
+  .ooda-working-memory {
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  }
+}
