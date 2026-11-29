@@ -45,20 +45,6 @@ export const project_data_list = [
   },
   {
     id: 5,
-    title: "Octotune : User-Centered Design & Team Synergy",
-    category: "Management & Direction de Projet",
-    description: "Direction et conception d'une application de gestion pour un club de musique. Animation de focus groups, prototypage sur Figma et management agile en inter-promotions.",
-    img_src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 6,
-    title: "Donator's App : UX Design & Redistribution Solidaire",
-    category: "Design Thinking & Mobile App",
-    description: "Conception d'une application mobile connectant donateurs et banques alimentaires en Afrique du Sud. Prototypage haute-fidélité et charte graphique respectant les normes WCAG.",
-    img_src: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 7,
     Component: OnboardingProject,
     slug: 'onboarding-rag',
     title: "Conversational Agent & Multi-Agent Onboarding",

@@ -24,8 +24,7 @@ export default function MuseumRoadmapSection() {
           Plan des étapes suivies
         </h2>
         <p className="mus-lead">
-          Les 6 étapes de l'étude, de la revue de littérature aux recommandations IA. Sélectionne
-          une étape pour en voir le détail.
+          Les 6 étapes de l'étude, de la revue de littérature aux recommandations IA.
         </p>
       </header>
 
