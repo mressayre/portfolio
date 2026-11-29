@@ -3,6 +3,7 @@ import OriameProject from '../pages/projets/OriameProject.jsx'
 import SscProject from '../pages/projets/SscProject.jsx'
 import MuseumProject from '../pages/projets/MuseumProject.jsx'
 import TriominosProject from '../pages/projets/TriominosProject.jsx'
+import OnboardingProject from '../pages/projets/OnboardingProject.jsx'
 
 
 export const project_data_list = [
@@ -58,6 +59,8 @@ export const project_data_list = [
   },
   {
     id: 7,
+    Component: OnboardingProject,
+    slug: 'onboarding-rag',
     title: "Conversational Agent & Multi-Agent Onboarding",
     category: "IA Générative & Low-Code",
     description: "Automatisation et formation immersive via Microsoft Copilot Studio. Configuration multi-personas, ingénierie de prompts et traçabilité des arguments dans une base de données interne.",

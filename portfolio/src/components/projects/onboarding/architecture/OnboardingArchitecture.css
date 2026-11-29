@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Onboarding App — Architecture : API, Frontend, Déploiement
+   ========================================================================== */
+
+.onb-archi-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.onb-archi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.onb-archi-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  animation: onb-fade-in 0.3s ease;
+}
+
+.onb-archi-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* --- Schéma de flux --- */
+
+.onb-flow {
+  list-style: none;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(15, 15, 25, 0.4);
+}
+
+.onb-flow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.onb-flow-node:not(.is-last)::after {
+  content: "→";
+  color: var(--onb-accent);
+  font-size: 1.1rem;
+}
+
+.onb-flow-box {
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.onb-flow-node.is-last .onb-flow-box {
+  border-color: var(--onb-accent-border);
+  background: var(--onb-accent-bg);
+}
+
+/* --- Détails --- */
+
+.onb-archi-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.onb-archi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border-left: 3px solid var(--onb-accent-border);
+  background: rgba(15, 15, 25, 0.45);
+  transition: background-color 0.2s ease;
+}
+
+.onb-archi-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.onb-archi-item-title {
+  font-size: 1rem;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.onb-archi-item-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}

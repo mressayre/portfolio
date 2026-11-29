@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Onboarding App — styles communs à toutes les sections
+   Même ambiance que les pages Oriame et SSC : verre sombre, accent rose
+   ========================================================================== */
+
+.onb-section {
+  --onb-accent: rgba(255, 127, 223, 0.85);
+  --onb-accent-border: rgba(255, 127, 223, 0.671);
+  --onb-accent-bg: rgba(255, 127, 223, 0.18);
+  --onb-accent-hover: rgba(255, 127, 223, 0.4);
+  /* Couleurs de données (validées sur fond sombre) */
+  --onb-data-experience: #d94bb8;
+  --onb-data-friction: #b87c0c;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  min-width: 0;
+  color: #d1d5db;
+  text-align: left;
+  scroll-margin-top: 1.5rem;
+}
+
+.onb-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.onb-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.onb-subheading {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.onb-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.onb-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--onb-accent);
+}
+
+/* Panneau verre */
+.onb-panel {
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Bloc citation / insight à bordure rose */
+.onb-quote {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--onb-accent-border);
+  border-radius: 0 16px 16px 0;
+  background: rgba(255, 127, 223, 0.08);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+.onb-quote strong {
+  color: #ffffff;
+}
+
+/* Pastilles / onglets */
+.onb-pill {
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: aliceblue;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.onb-pill:hover {
+  border-color: var(--onb-accent-hover);
+}
+
+.onb-pill[aria-pressed="true"],
+.onb-pill[aria-selected="true"] {
+  background: rgba(255, 127, 223, 0.295);
+  border: 2px solid var(--onb-accent-border);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.onb-chip {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d1d5db;
+  overflow-wrap: anywhere;
+}
+
+.onb-section button:focus-visible,
+.onb-section a:focus-visible {
+  outline: 2px solid var(--onb-accent-border);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .onb-panel {
+    padding: 24px 20px;
+  }
+}
+
+/* Identifiants de code (pastilles monospace) */
+.onb-code {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 15, 25, 0.6);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: #f9a8e8;
+  overflow-wrap: anywhere;
+}
+
+.onb-code-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@keyframes onb-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-animate {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Onboarding App — Pipeline RAG : 4 étapes, comparaison V1 / V2
+   ========================================================================== */
+
+.onb-pipe-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* --- Navigation des étapes --- */
+
+.onb-pipe-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.onb-pipe-nav-item {
+  position: relative;
+  display: flex;
+}
+
+.onb-pipe-nav-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 1.25rem;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.onb-pipe-nav-item.is-done::after,
+.onb-pipe-nav-item.is-active::after {
+  background: rgba(255, 127, 223, 0.55);
+}
+
+.onb-pipe-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d1d5db;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.onb-pipe-nav-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--onb-accent-hover);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.onb-pipe-nav-item.is-active .onb-pipe-nav-btn {
+  border: 2px solid var(--onb-accent-border);
+  background: rgba(255, 127, 223, 0.12);
+  color: #ffffff;
+}
+
+.onb-pipe-nav-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.onb-pipe-nav-item.is-active .onb-pipe-nav-num,
+.onb-pipe-nav-item.is-done .onb-pipe-nav-num {
+  background: var(--onb-accent-bg);
+  border-color: var(--onb-accent-border);
+}
+
+.onb-pipe-nav-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* --- Détail de l'étape --- */
+
+.onb-pipe-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: onb-fade-in 0.3s ease;
+}
+
+.onb-pipe-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Comparaison V1 → V2 */
+.onb-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.onb-compare-arrow {
+  align-self: center;
+  font-size: 1.4rem;
+  color: var(--onb-accent);
+}
+
+.onb-compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 15, 25, 0.45);
+}
+
+.onb-compare-col--v2 {
+  border-color: var(--onb-accent-border);
+  background: rgba(255, 127, 223, 0.07);
+}
+
+.onb-compare-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.onb-compare-col--v2 .onb-compare-tag {
+  color: var(--onb-accent);
+}
+
+.onb-compare-summary {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  color: #ffffff;
+}
+
+.onb-compare-points {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+
+/* --- Graphe de l'agent --- */
+
+.onb-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.onb-graph-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.onb-graph-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.onb-graph-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.onb-graph-node code {
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--onb-accent-border);
+  background: var(--onb-accent-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.onb-graph-node.is-end code {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #9ca3af;
+}
+
+.onb-graph-node:not(:last-child)::after {
+  content: "→";
+  color: var(--onb-accent);
+  font-size: 1.1rem;
+}
+
+.onb-graph-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.onb-graph-modes {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+  font-size: 0.95rem;
+  text-align: left;
+  color: #d1d5db;
+}
+
+.onb-graph-modes li::marker {
+  color: var(--onb-accent);
+  font-weight: 700;
+}
+
+.onb-graph-guards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 1000px) {
+  .onb-pipe-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .onb-pipe-nav-item::after {
+    display: none;
+  }
+
+  .onb-compare,
+  .onb-graph-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .onb-compare-arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .onb-pipe-nav,
+  .onb-graph-modes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-pipe-nav-btn {
+    transition: none;
+    transform: none !important;
+  }
+}
