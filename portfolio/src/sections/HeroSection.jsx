@@ -13,13 +13,13 @@ export default function HeroSection() {
         <section id="hero-section">
             {/* PARTIE GAUCHE */}
             <div className="hero-left">
-                <p id="greeting">Hi, I'm Melvin Ressayre</p>
+                <p id="greeting">Salut, je suis Melvin RESSAYRE</p>
                 <div className="title-section">
-                    <p id="title-1">I'm a passionate</p>
-                    <p id="title-2">developer and UX/UI designer.</p>
+                    <p id="title-1">Je suis</p>
+                    <p id="title-2">développeur & UX/UI designer.</p>
                 </div>
                 <p className="hero-description">
-                    I build services that are usable, accessible, and centered around human limits and needs.
+                    Je conçois des services utilisables, accessibles et centrés sur l'humain, ses limites et ses besoins.
                 </p>
                 <div className='links'>
                     <LinkButton 
